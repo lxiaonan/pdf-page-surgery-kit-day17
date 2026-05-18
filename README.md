@@ -29,10 +29,11 @@ PDF Page Surgery Kit 是一个本地浏览器 PDF 拆页、删页、重排、合
 - 复制操作报告。
 - 本地保存最近 5 次处理历史。
 - 中英文 UI 切换。
+- Trellis 式三栏手术台布局：左侧导入源文件，中间定义页码方案和 3D 预览，右侧下载输出和查看历史。
 
 ### 创新点
 
-它不是普通的“上传 PDF 到服务器处理”，而是一个本地 PDF 页面手术台：页码计划、源文件清单、3D 页堆预览、报告和下载都在一个流程里完成，隐私文件不离开浏览器。
+它不是普通的“上传 PDF 到服务器处理”，而是一个本地 PDF 页面手术台：左侧导入源文件，中间制定页码方案和查看 3D 页堆，右侧下载结果与报告。布局按任务流设计，不再用一堆卡片堆页面。
 
 ### 当天灵感来源
 
@@ -93,10 +94,11 @@ It solves a common task: reimbursement documents, contracts, resumes, and scanne
 - Copy operation report.
 - Local history for latest 5 operations.
 - Chinese / English UI toggle.
+- Trellis-style three-pane surgery layout: source import on the left, page plan and 3D preview in the middle, output download and history on the right.
 
 ### Differentiator
 
-This is not a server-upload PDF tool. It is a local PDF page surgery bench: page plan, source list, 3D page-stack preview, report, and download happen in one flow, while private files stay in the browser.
+This is not a server-upload PDF tool. It is a local PDF page surgery bench: source files on the left, page plan and 3D stack preview in the middle, output download and report on the right. The layout follows the task flow instead of stacking repeated cards.
 
 ### Same-Day Inspiration Sources
 

@@ -9,7 +9,7 @@ The practical bar is direct: users must be able to remove/extract/reorder/merge 
 ## File Map
 
 - `index.html`: App shell, import zone, three.js visualizer, file list, page plan controls, output section, history.
-- `src/styles.css`: Visual system, responsive layout, three.js stage, PDF cards, page chips, focus states.
+- `src/styles.css`: Trellis-style three-pane utility layout, visual system, responsive behavior, three.js stage, file rows, page chips, focus states.
 - `src/app.js`: PDF import, demo PDF generation, range parsing, page copy/merge logic, three.js page-stack rendering, download, report, history, i18n.
 - `.github/workflows/pages.yml`: GitHub Pages workflow deployment.
 - `docs/screenshot.png`: Required screenshot.
@@ -24,6 +24,7 @@ The practical bar is direct: users must be able to remove/extract/reorder/merge 
 - Keep the app static and GitHub Pages compatible.
 - Do not claim OCR, compression, encryption removal, or preview rendering unless actually implemented.
 - The three.js preview must stay meaningful: it should visualize source pages versus output pages, not become decorative background noise.
+- Keep the Trellis-style layout: left source intake, middle operation stage, right output/history. Do not revert to hero plus repeated card sections.
 - Preserve the simple core flow: import PDFs, choose page operation, build plan, download new PDF.
 - Handle long filenames and many pages without horizontal overflow.
 - If adding dependencies, document why and whether they load from CDN. Current CDN dependencies are `pdf-lib` and `three.js`.

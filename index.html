@@ -23,59 +23,38 @@
     </header>
 
     <main id="top">
-      <section class="hero">
-        <div>
-          <p class="eyebrow" data-i18n="heroEyebrow">今天做一个不上传文件的 PDF 工具</p>
-          <h1 data-i18n="heroTitle">拆页、删页、重排、合并，一个页面完成。</h1>
-          <p class="lead" data-i18n="heroLead">
-            报销、合同、简历、扫描资料经常需要拆分和重组。这个工具用浏览器本地处理 PDF，不把隐私文件传到网站。
-          </p>
-          <div class="hero-actions">
-            <a class="primary" href="#drop" data-i18n="startCta">导入 PDF</a>
+      <section class="surgery-shell" id="builder">
+        <aside class="intake-pane" id="drop">
+          <div class="pane-title">
+            <p class="eyebrow" data-i18n="heroEyebrow">今天做一个不上传文件的 PDF 工具</p>
+            <h1 data-i18n="heroTitle">拆页、删页、重排、合并，一个页面完成。</h1>
+            <p class="lead" data-i18n="heroLead">报销、合同、简历、扫描资料经常需要拆分和重组。这个工具用浏览器本地处理 PDF，不把隐私文件传到网站。</p>
+          </div>
+
+          <label class="drop-zone">
+            <input id="fileInput" type="file" accept="application/pdf" multiple />
+            <span class="drop-mark">+</span>
+            <strong data-i18n="dropTitle">拖入一个或多个 PDF</strong>
+            <small data-i18n="dropText">文件只在浏览器中读取。支持合并多个 PDF，也支持只抽取部分页。</small>
+          </label>
+
+          <div class="source-toolbar">
+            <button id="pickFiles" type="button" data-i18n="pickFiles">选择 PDF</button>
             <button id="loadDemo" class="secondary" type="button" data-i18n="demoCta">生成演示 PDF</button>
-          </div>
-        </div>
-        <aside class="status-card">
-          <span data-i18n="statusLabel">当前包</span>
-          <strong id="pageCount">0</strong>
-          <p id="statusText" data-i18n="statusText">导入 PDF 后显示总页数和输出计划。</p>
-        </aside>
-      </section>
-
-      <section class="drop-zone" id="drop">
-        <input id="fileInput" type="file" accept="application/pdf" multiple />
-        <div>
-          <span class="drop-mark">+</span>
-          <h2 data-i18n="dropTitle">拖入一个或多个 PDF</h2>
-          <p data-i18n="dropText">文件只在浏览器中读取。支持合并多个 PDF，也支持只抽取部分页。</p>
-          <button id="pickFiles" type="button" data-i18n="pickFiles">选择 PDF</button>
-        </div>
-      </section>
-
-      <section class="visualizer-panel" id="visualizer">
-        <div class="visual-copy">
-          <p class="eyebrow" data-i18n="visualEyebrow">Three.js 页面堆叠预览</p>
-          <h2 data-i18n="visualTitle">左边是源 PDF，右边是输出 PDF。</h2>
-          <p data-i18n="visualText">导入文件或修改页码范围后，3D 纸张堆会同步变化，用来快速确认输出页数是否符合预期。</p>
-          <div class="visual-legend">
-            <span><i class="source-dot"></i><b data-i18n="sourceStack">源文件页</b></span>
-            <span><i class="output-dot"></i><b data-i18n="outputStack">输出页</b></span>
-          </div>
-        </div>
-        <div id="threeStage" class="three-stage" aria-label="3D PDF page stack preview"></div>
-      </section>
-
-      <section class="workspace" id="builder">
-        <aside class="file-panel">
-          <div class="panel-head">
-            <p class="eyebrow" data-i18n="filesEyebrow">文件清单</p>
             <button id="clearAll" type="button" data-i18n="clearAll">清空</button>
           </div>
-          <div id="fileList" class="file-list"></div>
+
+          <div class="source-list-wrap">
+            <div class="mini-head">
+              <span data-i18n="filesEyebrow">文件清单</span>
+              <strong id="pageCount">0</strong>
+            </div>
+            <div id="fileList" class="file-list"></div>
+          </div>
         </aside>
 
-        <section class="plan-panel">
-          <div class="panel-head">
+        <section class="operating-pane">
+          <div class="operation-bar">
             <div>
               <p class="eyebrow" data-i18n="planEyebrow">手术方案</p>
               <h2 data-i18n="planTitle">用页码范围决定输出 PDF</h2>
@@ -109,30 +88,46 @@
             </label>
           </div>
 
-          <div class="page-strip" id="pageStrip"></div>
-        </section>
-      </section>
-
-      <section class="export-panel" id="export">
-        <div>
-          <p class="eyebrow" data-i18n="exportEyebrow">输出</p>
-          <h2 data-i18n="exportTitle">生成新 PDF 和操作报告</h2>
-          <p data-i18n="exportText">下载处理后的 PDF，同时复制一份报告，记录源文件、页码范围和输出页数。</p>
-        </div>
-        <div class="export-actions">
-          <button id="downloadPdf" class="primary" type="button" disabled data-i18n="downloadPdf">下载新 PDF</button>
-          <button id="copyReport" type="button" data-i18n="copyReport">复制报告</button>
-        </div>
-      </section>
-
-      <section class="history-panel">
-        <div class="panel-head">
-          <div>
-            <p class="eyebrow" data-i18n="historyEyebrow">本地历史</p>
-            <h2 data-i18n="historyTitle">最近 5 次 PDF 手术</h2>
+          <div class="visual-stage">
+            <div class="visual-copy">
+              <p class="eyebrow" data-i18n="visualEyebrow">Three.js 页面堆叠预览</p>
+              <h3 data-i18n="visualTitle">左边是源 PDF，右边是输出 PDF。</h3>
+              <p data-i18n="visualText">导入文件或修改页码范围后，3D 纸张堆会同步变化，用来快速确认输出页数是否符合预期。</p>
+              <div class="visual-legend">
+                <span><i class="source-dot"></i><b data-i18n="sourceStack">源文件页</b></span>
+                <span><i class="output-dot"></i><b data-i18n="outputStack">输出页</b></span>
+              </div>
+            </div>
+            <div id="threeStage" class="three-stage" aria-label="3D PDF page stack preview"></div>
           </div>
-        </div>
-        <div id="historyList" class="history-list"></div>
+
+          <div class="page-plan">
+            <div class="mini-head">
+              <span data-i18n="output">输出</span>
+              <small id="statusText" data-i18n="statusText">导入 PDF 后显示总页数和输出计划。</small>
+            </div>
+            <div class="page-strip" id="pageStrip"></div>
+          </div>
+        </section>
+
+        <aside class="output-pane" id="export">
+          <div class="pane-title">
+            <p class="eyebrow" data-i18n="exportEyebrow">输出</p>
+            <h2 data-i18n="exportTitle">生成新 PDF 和操作报告</h2>
+            <p data-i18n="exportText">下载处理后的 PDF，同时复制一份报告，记录源文件、页码范围和输出页数。</p>
+          </div>
+          <div class="export-actions">
+            <button id="downloadPdf" class="primary" type="button" disabled data-i18n="downloadPdf">下载新 PDF</button>
+            <button id="copyReport" type="button" data-i18n="copyReport">复制报告</button>
+          </div>
+          <div class="history-panel">
+            <div class="mini-head">
+              <span data-i18n="historyEyebrow">本地历史</span>
+              <b data-i18n="historyTitle">最近 5 次 PDF 手术</b>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </aside>
       </section>
     </main>
 
