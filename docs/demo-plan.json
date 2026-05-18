@@ -1,0 +1,26 @@
+{
+  "viewport": { "width": 1440, "height": 1080 },
+  "initialWaitMs": 800,
+  "steps": [
+    {
+      "click": { "selector": "#loadDemo" },
+      "waitMs": 900
+    },
+    {
+      "fill": { "selector": "#ranges", "value": "1-2,5" },
+      "waitMs": 300
+    },
+    {
+      "click": { "selector": "#applyPlan" },
+      "waitMs": 900
+    },
+    {
+      "click": { "selector": "#copyReport" },
+      "waitMs": 500
+    },
+    {
+      "click": { "selector": "#langToggle" },
+      "waitMs": 600
+    }
+  ]
+}

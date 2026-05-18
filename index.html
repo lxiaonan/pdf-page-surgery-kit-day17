@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Local browser PDF page split, merge, reorder, delete, and download tool." />
+    <title>PDF Page Surgery Kit Day17</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="PDF Page Surgery Kit">
+        <span>PS</span>
+        <strong>PDF Page Surgery Kit</strong>
+        <small data-i18n="brandSub">Day17 · 本地 PDF 页面手术箱</small>
+      </a>
+      <nav>
+        <a href="#drop" data-i18n="navImport">导入</a>
+        <a href="#builder" data-i18n="navPlan">手术方案</a>
+        <a href="#export" data-i18n="navExport">导出</a>
+        <button id="langToggle" type="button">EN</button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <p class="eyebrow" data-i18n="heroEyebrow">今天做一个不上传文件的 PDF 工具</p>
+          <h1 data-i18n="heroTitle">拆页、删页、重排、合并，一个页面完成。</h1>
+          <p class="lead" data-i18n="heroLead">
+            报销、合同、简历、扫描资料经常需要拆分和重组。这个工具用浏览器本地处理 PDF，不把隐私文件传到网站。
+          </p>
+          <div class="hero-actions">
+            <a class="primary" href="#drop" data-i18n="startCta">导入 PDF</a>
+            <button id="loadDemo" class="secondary" type="button" data-i18n="demoCta">生成演示 PDF</button>
+          </div>
+        </div>
+        <aside class="status-card">
+          <span data-i18n="statusLabel">当前包</span>
+          <strong id="pageCount">0</strong>
+          <p id="statusText" data-i18n="statusText">导入 PDF 后显示总页数和输出计划。</p>
+        </aside>
+      </section>
+
+      <section class="drop-zone" id="drop">
+        <input id="fileInput" type="file" accept="application/pdf" multiple />
+        <div>
+          <span class="drop-mark">+</span>
+          <h2 data-i18n="dropTitle">拖入一个或多个 PDF</h2>
+          <p data-i18n="dropText">文件只在浏览器中读取。支持合并多个 PDF，也支持只抽取部分页。</p>
+          <button id="pickFiles" type="button" data-i18n="pickFiles">选择 PDF</button>
+        </div>
+      </section>
+
+      <section class="workspace" id="builder">
+        <aside class="file-panel">
+          <div class="panel-head">
+            <p class="eyebrow" data-i18n="filesEyebrow">文件清单</p>
+            <button id="clearAll" type="button" data-i18n="clearAll">清空</button>
+          </div>
+          <div id="fileList" class="file-list"></div>
+        </aside>
+
+        <section class="plan-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" data-i18n="planEyebrow">手术方案</p>
+              <h2 data-i18n="planTitle">用页码范围决定输出 PDF</h2>
+            </div>
+            <button id="applyPlan" class="primary" type="button" data-i18n="applyPlan">生成预览计划</button>
+          </div>
+
+          <div class="controls-grid">
+            <label>
+              <span data-i18n="modeLabel">模式</span>
+              <select id="mode">
+                <option value="extract" data-i18n="modeExtract">只保留这些页</option>
+                <option value="remove" data-i18n="modeRemove">删除这些页</option>
+                <option value="merge" data-i18n="modeMerge">全部合并</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="rangeLabel">页码范围</span>
+              <input id="ranges" type="text" value="1-2,4" />
+            </label>
+            <label>
+              <span data-i18n="orderLabel">输出顺序</span>
+              <select id="order">
+                <option value="normal" data-i18n="orderNormal">正常顺序</option>
+                <option value="reverse" data-i18n="orderReverse">倒序</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="filenameLabel">输出文件名</span>
+              <input id="outputName" type="text" value="pdf-surgery-output.pdf" />
+            </label>
+          </div>
+
+          <div class="page-strip" id="pageStrip"></div>
+        </section>
+      </section>
+
+      <section class="export-panel" id="export">
+        <div>
+          <p class="eyebrow" data-i18n="exportEyebrow">输出</p>
+          <h2 data-i18n="exportTitle">生成新 PDF 和操作报告</h2>
+          <p data-i18n="exportText">下载处理后的 PDF，同时复制一份报告，记录源文件、页码范围和输出页数。</p>
+        </div>
+        <div class="export-actions">
+          <button id="downloadPdf" class="primary" type="button" disabled data-i18n="downloadPdf">下载新 PDF</button>
+          <button id="copyReport" type="button" data-i18n="copyReport">复制报告</button>
+        </div>
+      </section>
+
+      <section class="history-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow" data-i18n="historyEyebrow">本地历史</p>
+            <h2 data-i18n="historyTitle">最近 5 次 PDF 手术</h2>
+          </div>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p data-i18n="footer">No upload. No account. PDF pages are processed locally in this browser.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
