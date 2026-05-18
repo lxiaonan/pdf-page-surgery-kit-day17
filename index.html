@@ -52,6 +52,19 @@
         </div>
       </section>
 
+      <section class="visualizer-panel" id="visualizer">
+        <div class="visual-copy">
+          <p class="eyebrow" data-i18n="visualEyebrow">Three.js 页面堆叠预览</p>
+          <h2 data-i18n="visualTitle">左边是源 PDF，右边是输出 PDF。</h2>
+          <p data-i18n="visualText">导入文件或修改页码范围后，3D 纸张堆会同步变化，用来快速确认输出页数是否符合预期。</p>
+          <div class="visual-legend">
+            <span><i class="source-dot"></i><b data-i18n="sourceStack">源文件页</b></span>
+            <span><i class="output-dot"></i><b data-i18n="outputStack">输出页</b></span>
+          </div>
+        </div>
+        <div id="threeStage" class="three-stage" aria-label="3D PDF page stack preview"></div>
+      </section>
+
       <section class="workspace" id="builder">
         <aside class="file-panel">
           <div class="panel-head">
@@ -129,6 +142,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <script src="./src/app.js"></script>
   </body>
 </html>

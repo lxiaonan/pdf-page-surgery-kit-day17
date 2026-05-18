@@ -24,6 +24,7 @@ PDF Page Surgery Kit 是一个本地浏览器 PDF 拆页、删页、重排、合
 - 支持只保留指定页、删除指定页、全部合并。
 - 支持正常顺序或倒序输出。
 - 使用 `pdf-lib` 在浏览器本地生成新 PDF。
+- 使用 `three.js` 渲染源文件页堆和输出页堆的 3D 预览。
 - 下载新 PDF。
 - 复制操作报告。
 - 本地保存最近 5 次处理历史。
@@ -31,7 +32,7 @@ PDF Page Surgery Kit 是一个本地浏览器 PDF 拆页、删页、重排、合
 
 ### 创新点
 
-它不是普通的“上传 PDF 到服务器处理”，而是一个本地 PDF 页面手术台：页码计划、源文件清单、输出预览、报告和下载都在一个流程里完成，隐私文件不离开浏览器。
+它不是普通的“上传 PDF 到服务器处理”，而是一个本地 PDF 页面手术台：页码计划、源文件清单、3D 页堆预览、报告和下载都在一个流程里完成，隐私文件不离开浏览器。
 
 ### 当天灵感来源
 
@@ -53,7 +54,7 @@ PDF Page Surgery Kit 是一个本地浏览器 PDF 拆页、删页、重排、合
 
 ### 隐私说明
 
-PDF 不会上传服务器。文件读取、拆页、合并和新 PDF 生成都在浏览器本地完成。唯一外部资源是 `pdf-lib` 的 CDN 文件。
+PDF 不会上传服务器。文件读取、拆页、合并和新 PDF 生成都在浏览器本地完成。外部资源是 `pdf-lib` 和 `three.js` 的 CDN 文件，分别用于 PDF 处理和 3D 页堆预览。
 
 ### 本地运行
 
@@ -87,6 +88,7 @@ It solves a common task: reimbursement documents, contracts, resumes, and scanne
 - Keep selected pages, delete selected pages, or merge all pages.
 - Normal or reverse output order.
 - New PDF generation in the browser with `pdf-lib`.
+- 3D source/output page stack preview rendered with `three.js`.
 - Download processed PDF.
 - Copy operation report.
 - Local history for latest 5 operations.
@@ -94,7 +96,7 @@ It solves a common task: reimbursement documents, contracts, resumes, and scanne
 
 ### Differentiator
 
-This is not a server-upload PDF tool. It is a local PDF page surgery bench: page plan, source list, output preview, report, and download happen in one flow, while private files stay in the browser.
+This is not a server-upload PDF tool. It is a local PDF page surgery bench: page plan, source list, 3D page-stack preview, report, and download happen in one flow, while private files stay in the browser.
 
 ### Same-Day Inspiration Sources
 
@@ -116,7 +118,7 @@ This is not a server-upload PDF tool. It is a local PDF page surgery bench: page
 
 ### Privacy
 
-PDFs are not uploaded. File reading, page surgery, merging, and PDF generation happen locally in the browser. The only external resource is the `pdf-lib` CDN file.
+PDFs are not uploaded. File reading, page surgery, merging, and PDF generation happen locally in the browser. External resources are the `pdf-lib` and `three.js` CDN files, used for PDF processing and the 3D page-stack preview.
 
 ### Local Run
 

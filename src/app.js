@@ -16,6 +16,11 @@ const text = {
     dropTitle: "拖入一个或多个 PDF",
     dropText: "文件只在浏览器中读取。支持合并多个 PDF，也支持只抽取部分页。",
     pickFiles: "选择 PDF",
+    visualEyebrow: "Three.js 页面堆叠预览",
+    visualTitle: "左边是源 PDF，右边是输出 PDF。",
+    visualText: "导入文件或修改页码范围后，3D 纸张堆会同步变化，用来快速确认输出页数是否符合预期。",
+    sourceStack: "源文件页",
+    outputStack: "输出页",
     filesEyebrow: "文件清单",
     clearAll: "清空",
     planEyebrow: "手术方案",
@@ -67,6 +72,11 @@ const text = {
     dropTitle: "Drop one or more PDFs",
     dropText: "Files are read in this browser only. Merge multiple PDFs or extract selected pages.",
     pickFiles: "Choose PDF",
+    visualEyebrow: "Three.js page stack preview",
+    visualTitle: "Source PDFs on the left, output PDF on the right.",
+    visualText: "After importing files or changing page ranges, the 3D paper stacks update so you can confirm the output page count quickly.",
+    sourceStack: "Source pages",
+    outputStack: "Output pages",
     filesEyebrow: "File list",
     clearAll: "Clear",
     planEyebrow: "Surgery plan",
@@ -109,6 +119,7 @@ let lang = localStorage.getItem("pdf-surgery-lang") || "zh";
 let files = [];
 let plan = [];
 let outputBytes = null;
+let threeView = null;
 
 const controls = {
   mode: document.querySelector("#mode"),
@@ -120,6 +131,7 @@ const controls = {
 init();
 
 function init() {
+  initThreePreview();
   renderLanguage();
   bindEvents();
   renderFiles();
@@ -222,6 +234,7 @@ function invalidateOutput() {
   document.querySelector("#downloadPdf").disabled = true;
   renderPlan();
   renderSummary();
+  updateThreePreview();
 }
 
 async function buildOutput() {
@@ -246,6 +259,7 @@ async function buildOutput() {
   renderPlan();
   renderSummary();
   renderHistory();
+  updateThreePreview();
   toast(t("planned"));
 }
 
@@ -308,6 +322,7 @@ function renderSummary() {
   document.querySelector("#statusText").textContent = files.length
     ? `${files.length} PDF · ${totalPages} source pages · ${outputPages || 0} output pages`
     : t("statusText");
+  updateThreePreview();
 }
 
 function downloadPdf() {
@@ -377,7 +392,142 @@ function clearAll() {
   renderFiles();
   renderPlan();
   renderSummary();
+  updateThreePreview();
   toast(t("cleared"));
+}
+
+function initThreePreview() {
+  const stage = document.querySelector("#threeStage");
+  if (!stage || !window.THREE) return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  camera.position.set(0, 4.8, 9.2);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  stage.appendChild(renderer.domElement);
+
+  const key = new THREE.DirectionalLight(0xfff0d5, 2.8);
+  key.position.set(3, 5, 4);
+  scene.add(key);
+  scene.add(new THREE.AmbientLight(0xffe4c4, 1.4));
+
+  const grid = new THREE.GridHelper(8, 8, 0x8b5a4f, 0x5d362f);
+  grid.position.y = -1.35;
+  scene.add(grid);
+
+  threeView = {
+    stage,
+    scene,
+    camera,
+    renderer,
+    sourceGroup: new THREE.Group(),
+    outputGroup: new THREE.Group(),
+    labels: [],
+    rotation: 0,
+  };
+  threeView.sourceGroup.position.x = -1.9;
+  threeView.outputGroup.position.x = 1.9;
+  scene.add(threeView.sourceGroup, threeView.outputGroup);
+
+  resizeThree();
+  window.addEventListener("resize", resizeThree);
+  updateThreePreview();
+  animateThree();
+}
+
+function resizeThree() {
+  if (!threeView) return;
+  const rect = threeView.stage.getBoundingClientRect();
+  const width = Math.max(1, Math.floor(rect.width));
+  const height = Math.max(240, Math.floor(rect.height));
+  threeView.camera.aspect = width / height;
+  threeView.camera.updateProjectionMatrix();
+  threeView.renderer.setSize(width, height, false);
+}
+
+function animateThree() {
+  if (!threeView) return;
+  threeView.rotation += 0.004;
+  threeView.sourceGroup.rotation.y = -0.42 + Math.sin(threeView.rotation) * 0.035;
+  threeView.outputGroup.rotation.y = 0.42 - Math.sin(threeView.rotation) * 0.035;
+  threeView.renderer.render(threeView.scene, threeView.camera);
+  requestAnimationFrame(animateThree);
+}
+
+function updateThreePreview() {
+  if (!threeView) return;
+  const totalPages = files.reduce((sum, file) => sum + file.pageCount, 0);
+  const outputPages = plan.length || buildPlan().length;
+  rebuildStack(threeView.sourceGroup, totalPages || 3, 0x3156c9, "source");
+  rebuildStack(threeView.outputGroup, outputPages || 1, 0xc4362d, "output");
+}
+
+function rebuildStack(group, pageCount, color, labelPrefix) {
+  group.clear();
+  const visible = Math.min(Math.max(pageCount, 1), 24);
+  const geometry = new THREE.BoxGeometry(1.35, 0.035, 1.9);
+  const edgeGeometry = new THREE.EdgesGeometry(geometry);
+  for (let index = 0; index < visible; index += 1) {
+    const material = new THREE.MeshStandardMaterial({
+      color: index === visible - 1 ? color : 0xfff8ee,
+      roughness: 0.72,
+      metalness: 0.02,
+    });
+    const page = new THREE.Mesh(geometry, material);
+    page.position.y = index * 0.048 - 0.7;
+    page.position.x = (index % 4) * 0.012;
+    page.position.z = (index % 3) * -0.012;
+    page.rotation.z = (index % 2 ? 1 : -1) * 0.018;
+    group.add(page);
+
+    const edges = new THREE.LineSegments(edgeGeometry, new THREE.LineBasicMaterial({ color: 0x4f2c26, transparent: true, opacity: 0.22 }));
+    edges.position.copy(page.position);
+    edges.rotation.copy(page.rotation);
+    group.add(edges);
+  }
+
+  const label = makeTextSprite(`${labelPrefix === "source" ? "SOURCE" : "OUTPUT"} · ${pageCount}`);
+  label.position.set(0, visible * 0.052 - 0.28, 1.22);
+  group.add(label);
+}
+
+function makeTextSprite(value) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "rgba(255, 244, 224, 0.94)";
+  ctx.strokeStyle = "rgba(21, 17, 13, 0.18)";
+  roundRect(ctx, 42, 30, 428, 68, 28);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#15110d";
+  ctx.font = "700 34px Aptos, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(value, 256, 75);
+  const texture = new THREE.CanvasTexture(canvas);
+  const material = new THREE.SpriteMaterial({ map: texture, transparent: true });
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.set(2.8, 0.7, 1);
+  return sprite;
+}
+
+function roundRect(ctx, x, y, width, height, radius) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + width - radius, y);
+  ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+  ctx.lineTo(x + width, y + height - radius);
+  ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  ctx.lineTo(x + radius, y + height);
+  ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
 }
 
 function downloadBlob(blob, filename) {
